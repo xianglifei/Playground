@@ -8,12 +8,12 @@ A collection of experimental sub-projects and creative coding experiments.
 Playground/
 ├── README.md                          # This file
 ├── projects/                          # All sub-projects live here
-│   ├── feixing-pixel-effect/          # Example: pixel scatter effect
+│   ├── feixing-pixel-effect/          # Pixel scatter effect
 │   │   ├── README.md                  # Sub-project description
 │   │   └── ...                        # Source files
-│   ├── <project-name>/                # Future sub-project
+│   ├── quiz-studio/                   # Quiz studio landing page
 │   │   ├── README.md
-│   │   └── ...
+│   │   └── ...                        # Source files
 │   └── ...
 └── .gitignore
 ```
@@ -56,3 +56,4 @@ Playground/
 | Project | Description | Stack |
 |---------|-------------|-------|
 | [feixing-pixel-effect](./projects/feixing-pixel-effect/) | Pixel scatter & follow effect for "feixing" text | Canvas, Vanilla JS |
+| [quiz-studio](./projects/quiz-studio/) | Card-style quiz studio landing page with scroll animations | HTML, CSS, Vanilla JS |
