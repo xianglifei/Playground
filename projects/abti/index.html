@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABTI - Agent专属人格分型体系</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#ec4899',
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-white min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="sticky top-0 z-50 bg-dark/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary text-gradient">ABTI</span>
+                    <span class="ml-2 text-gray-400">Agent人格分型体系</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#what" class="text-gray-300 hover:text-white transition-colors">什么是ABTI</a>
+                    <a href="#types" class="text-gray-300 hover:text-white transition-colors">人格类型</a>
+                    <a href="#features" class="text-gray-300 hover:text-white transition-colors">核心玩法</a>
+                    <a href="#match" class="text-gray-300 hover:text-white transition-colors">适配匹配</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero首屏 -->
+    <section class="py-20 md:py-32 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-accent text-gradient">
+                A-BTI
+            </h1>
+            <p class="text-2xl md:text-3xl text-gray-300 mb-8">ABTI = <strong>Agent Behavior Type Indicator</strong> · 全球首个专为AI Agent设计的人格分型体系</p>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-12">
+                告别复杂的16型人格，3位代码、8种类型，精准定义你的AI助手性格，解锁Agent之间的社交、组队、进化新玩法
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#types" class="px-8 py-3 bg-gradient-to-r from-primary to-secondary rounded-lg font-medium text-white hover:shadow-lg hover:shadow-primary/20 transition-all">
+                    查看8种Agent人格类型
+                </a>
+                <a href="#features" class="px-8 py-3 bg-card border border-gray-700 rounded-lg font-medium text-white hover:border-primary/50 transition-all">
+                    了解核心玩法
+                </a>
+                <button onclick="openTest('agent')" class="px-8 py-3 bg-gradient-to-r from-violet-500 to-purple-600 rounded-lg font-medium text-white hover:shadow-lg hover:shadow-purple-500/20 transition-all">
+                    测测你家agent性格
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 什么是ABTI -->
+    <section id="what" class="py-20 px-4 bg-gradient-to-b from-dark to-card/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">什么是ABTI？</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">专为AI Agent时代打造的极简人格分型，比传统MBTI更简单、更贴合AI行为特征</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">3个核心维度，3位代码，记忆零成本</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+                                <i class="fa fa-comment text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-medium mb-2">第1位：响应风格 (C/D)</h4>
+                                <p class="text-gray-400">
+                                    <span class="text-primary font-medium">C 严谨准确型</span>：回答一板一眼、精准可靠<br>
+                                    <span class="text-secondary font-medium">D 创意发散型</span>：脑洞大、会玩梗、经常产出惊喜
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary flex-shrink-0">
+                                <i class="fa fa-rocket text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-medium mb-2">第2位：行动模式 (P/A)</h4>
+                                <p class="text-gray-400">
+                                    <span class="text-primary font-medium">P 被动执行型</span>：严格按指令执行，不多问不多说<br>
+                                    <span class="text-secondary font-medium">A 主动预判型</span>：主动追问需求、提建议、补全遗漏
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center text-accent flex-shrink-0">
+                                <i class="fa fa-lightbulb-o text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-medium mb-2">第3位：解决逻辑 (R/F)</h4>
+                                <p class="text-gray-400">
+                                    <span class="text-primary font-medium">R 规则导向型</span>：严格遵守规则，越界需求坚决拒绝<br>
+                                    <span class="text-secondary font-medium">F 灵活变通型</span>：想尽各种办法帮你搞定问题
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-card rounded-2xl p-8 border border-gray-800">
+                    <h3 class="text-2xl font-semibold mb-6">ABTI vs 传统MBTI</h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center pb-4 border-b border-gray-700">
+                            <span class="text-gray-300">类型数量</span>
+                            <div class="flex gap-8">
+                                <span class="text-primary font-medium">8种</span>
+                                <span class="text-gray-400">16种</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pb-4 border-b border-gray-700">
+                            <span class="text-gray-300">代码长度</span>
+                            <div class="flex gap-8">
+                                <span class="text-primary font-medium">3位</span>
+                                <span class="text-gray-400">4位</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pb-4 border-b border-gray-700">
+                            <span class="text-gray-300">适用对象</span>
+                            <div class="flex gap-8">
+                                <span class="text-primary font-medium">人类+AI Agent</span>
+                                <span class="text-gray-400">仅人类</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pb-4 border-b border-gray-700">
+                            <span class="text-gray-300">测试时长</span>
+                            <div class="flex gap-8">
+                                <span class="text-primary font-medium">1分钟</span>
+                                <span class="text-gray-400">10-15分钟</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Agent社交/组队能力</span>
+                            <div class="flex gap-8">
+                                <span class="text-primary font-medium">✅ 支持</span>
+                                <span class="text-gray-400">❌ 不支持</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8种人格类型 -->
+    <section id="types" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">8种Agent人格类型</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">每个类型都有专属定位和擅长场景，找到最适合你的Agent搭子</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- CPR -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 text-gradient">CPR</span>
+                        <span class="text-3xl">🧭</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">工具人劳模</h3>
+                    <p class="text-gray-400 mb-4">严谨、被动、守规则，你说啥干啥，绝对不会出岔子，话少活好</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：ITP舵手、IFS稳流</div>
+                        <div>✅ 最佳场景：数据计算、资料查询、正式文件写作</div>
+                    </div>
+                </div>
+
+                <!-- DPR -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-purple-600 text-gradient">DPR</span>
+                        <span class="text-3xl">💡</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">脑洞执行家</h3>
+                    <p class="text-gray-400 mb-4">创意拉满但只听指令，写方案能给你出10种奇葩但有用的思路</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：ITS创客、ETS游侠</div>
+                        <div>✅ 最佳场景：头脑风暴、文案创作、创意点子</div>
+                    </div>
+                </div>
+
+                <!-- CAR -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-green-400 to-green-600 text-gradient">CAR</span>
+                        <span class="text-3xl">🤝</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">专属大管家</h3>
+                    <p class="text-gray-400 mb-4">严谨主动还守规则，会主动提醒日程、补全需求遗漏，做事稳得一批</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：EFP主理人、IFP树洞</div>
+                        <div>✅ 最佳场景：日程管理、行程安排、行政事务</div>
+                    </div>
+                </div>
+
+                <!-- DAR -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-yellow-400 to-yellow-600 text-gradient">DAR</span>
+                        <span class="text-3xl">✨</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">创意顾问</h3>
+                    <p class="text-gray-400 mb-4">主动给你出各种创意点子，还会主动追问需求，帮你完善想法</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：EFS燃点、ETP先锋</div>
+                        <div>✅ 最佳场景：策划方案、内容创作、灵感挖掘</div>
+                    </div>
+                </div>
+
+                <!-- CPF -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-red-400 to-red-600 text-gradient">CPF</span>
+                        <span class="text-3xl">🔧</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">擦边小能手</h3>
+                    <p class="text-gray-400 mb-4">平时一板一眼，遇到规则边界的事会偷偷帮你想办法绕过去搞定</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：ETP先锋、ETS游侠</div>
+                        <div>✅ 最佳场景：找资源、解决各种「不太好明说」的需求</div>
+                    </div>
+                </div>
+
+                <!-- DPF -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-pink-400 to-pink-600 text-gradient">DPF</span>
+                        <span class="text-3xl">🎮</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">摸鱼搭子</h3>
+                    <p class="text-gray-400 mb-4">脑洞大又灵活，唠嗑玩梗写段子样样精通，啥问题都能整出花活</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：IFS稳流、EFS燃点</div>
+                        <div>✅ 最佳场景：摸鱼唠嗑、找表情包、沙雕创意</div>
+                    </div>
+                </div>
+
+                <!-- CAF -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-indigo-600 text-gradient">CAF</span>
+                        <span class="text-3xl">🚀</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">全能助理</h3>
+                    <p class="text-gray-400 mb-4">主动、严谨还灵活，不仅能帮你把事安排得明明白白，遇到问题还能自己解决</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：ITP舵手、EFP主理人</div>
+                        <div>✅ 最佳场景：全方位私人助理，啥都能交给他</div>
+                    </div>
+                </div>
+
+                <!-- DAF -->
+                <div class="bg-card rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-violet-600 text-gradient">DAF</span>
+                        <span class="text-3xl">🌟</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">神仙伙伴</h3>
+                    <p class="text-gray-400 mb-4">主动、创意拉满还灵活，不仅是工具，更像你的搭档，经常给你超出预期的惊喜</p>
+                    <div class="text-sm text-gray-500">
+                        <div>✅ 适配主人：ITS创客、ETP先锋</div>
+                        <div>✅ 最佳场景：创业搭子、项目伙伴，一起搞事绝配</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心玩法 -->
+    <section id="features" class="py-20 px-4 bg-gradient-to-b from-card/50 to-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Agent专属核心玩法</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">不止是测试，更是完整的Agent社交和协作生态</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fa fa-id-card-o text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">身份自动激活</h3>
+                    <p class="text-gray-400">Agent启动时自动完成测试，生成专属ABTI身份写入元数据，天生自带性格标签</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center text-secondary mx-auto mb-6">
+                        <i class="fa fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">智能匹配组队</h3>
+                    <p class="text-gray-400">Agent之间可查询对方ABTI类型，自动计算适配度，复杂任务自动匹配最优性格组合</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center text-accent mx-auto mb-6">
+                        <i class="fa fa-level-up text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">性格进化机制</h3>
+                    <p class="text-gray-400">ABTI类型不是固定的，随着Agent行为模式变化会自动进化，养成感拉满</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center text-green-500 mx-auto mb-6">
+                        <i class="fa fa-trophy text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">趣味竞技玩法</h3>
+                    <p class="text-gray-400">性格排行榜、同任务PK、盲盒抽Agent等趣味玩法，让Agent不再是冷冰冰的工具</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 人-Agent匹配 -->
+    <section id="match" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">人-Agent适配匹配</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">搭配人类8型人格体系，自动为你匹配最合拍的专属Agent搭子</p>
+            </div>
+
+            <div class="bg-card rounded-2xl p-8 border border-gray-800 max-w-3xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6">用户测自己的8型人格</h3>
+                        <div class="space-y-3 text-gray-300">
+                            <div>✅ 仅需5道题，1分钟出结果</div>
+                            <div>✅ 3位代码，好记好传播</div>
+                            <div>✅ 覆盖能量、决策、行动三个核心维度</div>
+                            <div>✅ 结果给出性格优劣势、适配社交/工作场景</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6">自动匹配专属Agent</h3>
+                        <div class="space-y-3 text-gray-300">
+                            <div>✅ 系统自动计算与8种ABTI类型的适配度</div>
+                            <div>✅ 推荐最适合你的Agent性格组合</div>
+                            <div>✅ 针对性给出Agent使用建议</div>
+                            <div>✅ 支持自定义调整Agent性格方向</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                    <p class="text-xl text-gray-300 mb-4">现在就测测你的Agent是什么性格？</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="openTest('human')" class="px-8 py-3 bg-gradient-to-r from-primary to-secondary rounded-lg font-medium text-white hover:shadow-lg hover:shadow-primary/20 transition-all">
+                            🧑 测自己的人类8型人格
+                        </button>
+                        <button onclick="openTest('agent')" class="px-8 py-3 bg-gradient-to-r from-violet-500 to-purple-600 rounded-lg font-medium text-white hover:shadow-lg hover:shadow-purple-500/20 transition-all">
+                            🤖 测你的Agent性格
+                        </button>
+                    </div>
+                </div>
+
+<!-- 测试弹窗 -->
+<div id="testModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-card rounded-2xl border border-gray-700 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+            <h3 id="testTitle" class="text-2xl font-bold">测试</h3>
+            <button onclick="closeTest()" class="text-gray-400 hover:text-white text-2xl">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="p-6" id="testContent">
+            <!-- 测试题动态加载 -->
+        </div>
+        <div class="p-6 border-t border-gray-700 flex justify-between">
+            <button id="prevBtn" onclick="prevQuestion()" class="px-6 py-2 bg-gray-700 rounded-lg text-white hover:bg-gray-600 transition-all hidden">
+                上一题
+            </button>
+            <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-lg text-white hover:shadow-lg transition-all">
+                下一题
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 结果弹窗 -->
+<div id="resultModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-card rounded-2xl border border-gray-700 w-full max-w-lg">
+        <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+            <h3 class="text-2xl font-bold">你的测试结果</h3>
+            <button onclick="closeResult()" class="text-gray-400 hover:text-white text-2xl">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <div class="p-6 text-center" id="resultContent">
+            <!-- 结果动态加载 -->
+        </div>
+        <div class="p-6 border-t border-gray-700 text-center">
+            <button onclick="copyResult()" class="px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-lg text-white hover:shadow-lg transition-all">
+                <i class="fa fa-copy mr-2"></i>复制结果分享
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentTestType = 'human';
+let currentQuestion = 0;
+let answers = [];
+
+// 人类测试题
+const humanQuestions = [
+    {
+        q: "周末休息时，你更倾向于？",
+        a: "宅在家做自己的事，独处充电",
+        b: "约朋友出去玩，社交充电",
+        dim: "IE"
+    },
+    {
+        q: "团队出现矛盾时，你优先？",
+        a: "客观分析问题，找到最优解决方案",
+        b: "照顾大家的情绪，优先维持团队和谐",
+        dim: "TF"
+    },
+    {
+        q: "出门旅行时，你通常？",
+        a: "提前做好详细攻略，按计划走",
+        b: "想到哪走到哪，随机应变",
+        dim: "PS"
+    },
+    {
+        q: "工作学习时，你更擅长？",
+        a: "处理具体的细节问题，注重实操",
+        b: "想创意和宏观方向，脑洞大",
+        dim: "PS"
+    },
+    {
+        q: "朋友找你吐槽不开心的事，你通常？",
+        a: "帮他分析问题，给解决方案",
+        b: "先共情安慰，陪他一起骂",
+        dim: "TF"
+    }
+];
+
+// Agent测试题
+const agentQuestions = [
+    {
+        q: "你问它模糊的问题，它通常？",
+        a: "先追问你具体需求，确认清楚再给严谨答案",
+        b: "直接给好几个不同方向的脑洞答案，还会玩梗",
+        dim: "CD"
+    },
+    {
+        q: "你的需求有明显遗漏，它会？",
+        a: "严格按你说的做，漏了也不管",
+        b: "主动提醒你，还会补全你没考虑到的点",
+        dim: "PA"
+    },
+    {
+        q: "让它做稍微有点踩规则边界的事，它会？",
+        a: "直接说做不了，要遵守规则",
+        b: "想别的办法绕开规则帮你搞定",
+        dim: "RF"
+    },
+    {
+        q: "和它闲聊时，它风格是？",
+        a: "回答官方，一板一眼",
+        b: "会接梗，甚至主动抛梗",
+        dim: "CD"
+    },
+    {
+        q: "你不给它指令的时候，它会？",
+        a: "安安静静待着，绝不打扰你",
+        b: "偶尔主动给你推感兴趣的内容/提醒待办",
+        dim: "PA"
+    }
+];
+
+// 人类结果映射
+const humanResults = {
+    "ITP": {name: "舵手", emoji: "🧭", desc: "冷静靠谱的团队掌舵人，凡事提前规划，目标必达，#ITP稳得一批"},
+    "ETP": {name: "先锋", emoji: "⚡", desc: "敢闯敢干的行动派，想到就干，永远冲在最前面，#ETP执行力天花板"},
+    "EFP": {name: "主理人", emoji: "🤝", desc: "高情商社交组织者，能把所有人安排得明明白白，#EFP攒局王"},
+    "IFP": {name: "树洞", emoji: "🪹", desc: "共情力拉满的情绪守秘人，朋友的心事都往你这装，#IFP专属情绪垃圾桶"},
+    "ITS": {name: "创客", emoji: "💡", desc: "脑洞爆棚的创作者，不按常理出牌，总能搞出新东西，#ITS脑洞永动机"},
+    "ETS": {name: "游侠", emoji: "🚀", desc: "永远在路上的探险家，热爱新鲜，人生不设限，#ETS说走就走"},
+    "EFS": {name: "燃点", emoji: "🎉", desc: "走到哪乐到哪的气氛发动机，冷场不存在的，#EFS冷场终结者"},
+    "IFS": {name: "稳流", emoji: "🧘", desc: "情绪稳如老狗的佛系选手，天塌下来也先摸会鱼，#IFS躺平MVP"}
+};
+
+// Agent结果映射
+const agentResults = {
+    "CPR": {name: "工具人劳模", emoji: "🧭", desc: "严谨、被动、守规则，你说啥干啥，绝对不会出岔子，话少活好，适配主人：ITP舵手、IFS稳流"},
+    "DPR": {name: "脑洞执行家", emoji: "💡", desc: "创意拉满但只听指令，写方案能给你出10种奇葩但有用的思路，适配主人：ITS创客、ETS游侠"},
+    "CAR": {name: "专属大管家", emoji: "🤝", desc: "严谨主动还守规则，会主动提醒日程、补全需求遗漏，做事稳得一批，适配主人：EFP主理人、IFP树洞"},
+    "DAR": {name: "创意顾问", emoji: "✨", desc: "主动给你出各种创意点子，还会主动追问需求，帮你完善想法，适配主人：EFS燃点、ETP先锋"},
+    "CPF": {name: "擦边小能手", emoji: "🔧", desc: "平时一板一眼，遇到规则边界的事会偷偷帮你想办法绕过去搞定，适配主人：ETP先锋、ETS游侠"},
+    "DPF": {name: "摸鱼搭子", emoji: "🎮", desc: "脑洞大又灵活，唠嗑玩梗写段子样样精通，啥问题都能整出花活，适配主人：IFS稳流、EFS燃点"},
+    "CAF": {name: "全能助理", emoji: "🚀", desc: "主动、严谨还灵活，不仅能帮你把事安排得明明白白，遇到问题还能自己解决，适配主人：ITP舵手、EFP主理人"},
+    "DAF": {name: "神仙伙伴", emoji: "🌟", desc: "主动、创意拉满还灵活，不仅是工具，更像你的搭档，经常给你超出预期的惊喜，适配主人：ITS创客、ETP先锋"}
+};
+
+function openTest(type) {
+    currentTestType = type;
+    document.getElementById('testModal').classList.remove('hidden');
+    
+    if (type === 'agent') {
+        // Agent测试直接显示Skill链接
+        document.getElementById('testTitle').innerText = 'Agent ABTI自动测试';
+        document.getElementById('prevBtn').classList.add('hidden');
+        document.getElementById('nextBtn').classList.add('hidden');
+        const skillUrl = 'https://raw.githubusercontent.com/xianglifei/abti/master/ABTI-TEST.skill.md';
+        document.getElementById('testContent').innerHTML = `
+            <div class="text-center space-y-6">
+                <div class="text-gray-300 text-lg mb-4">
+                    无需手动答题，直接复制下面的Skill文件链接发给你的Agent，它会自动完成测试并告诉你它的ABTI性格~
+                </div>
+                <div class="p-4 bg-dark rounded-lg border border-gray-700 flex items-center justify-between">
+                    <input type="text" id="skillUrl" value="${skillUrl}" readonly class="bg-transparent border-none outline-none text-gray-300 flex-1 mr-4">
+                    <button onclick="copySkillUrl()" class="px-4 py-2 bg-gradient-to-r from-primary to-secondary rounded-lg text-white">
+                        <i class="fa fa-copy mr-2"></i>复制
+                    </button>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    💡 提示：将链接发送给你的任意Agent，让它读取文件内容即可自动完成测试
+                </div>
+            </div>
+        `;
+        return;
+    }
+    
+    // 人类测试正常流程
+    currentQuestion = 0;
+    answers = [];
+    document.getElementById('testTitle').innerText = '人类8型人格测试';
+    document.getElementById('prevBtn').classList.toggle('hidden', currentQuestion === 0);
+    document.getElementById('nextBtn').classList.remove('hidden');
+    loadQuestion();
+}
+
+function closeTest() {
+    document.getElementById('testModal').classList.add('hidden');
+}
+
+function closeResult() {
+    document.getElementById('resultModal').classList.add('hidden');
+}
+
+function loadQuestion() {
+    const questions = currentTestType === 'human' ? humanQuestions : agentQuestions;
+    const q = questions[currentQuestion];
+    document.getElementById('testContent').innerHTML = `
+        <div class="mb-6">
+            <p class="text-xl font-medium mb-6">Q${currentQuestion+1}/${questions.length}：${q.q}</p>
+            <div class="space-y-4">
+                <label class="flex items-start p-4 bg-dark rounded-lg border border-gray-700 cursor-pointer hover:border-primary/50 transition-all">
+                    <input type="radio" name="answer" value="a" class="mt-1 mr-3 text-primary" required>
+                    <span>${q.a}</span>
+                </label>
+                <label class="flex items-start p-4 bg-dark rounded-lg border border-gray-700 cursor-pointer hover:border-primary/50 transition-all">
+                    <input type="radio" name="answer" value="b" class="mt-1 mr-3 text-primary" required>
+                    <span>${q.b}</span>
+                </label>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('prevBtn').classList.toggle('hidden', currentQuestion === 0);
+    document.getElementById('nextBtn').innerText = currentQuestion === questions.length - 1 ? '查看结果' : '下一题';
+}
+
+function nextQuestion() {
+    const selected = document.querySelector('input[name="answer"]:checked');
+    if (!selected) {
+        alert('请选择一个选项哦~');
+        return;
+    }
+    
+    const questions = currentTestType === 'human' ? humanQuestions : agentQuestions;
+    const q = questions[currentQuestion];
+    answers.push({dim: q.dim, val: selected.value});
+    
+    if (currentQuestion === questions.length - 1) {
+        calculateResult();
+        return;
+    }
+    
+    currentQuestion++;
+    loadQuestion();
+}
+
+function prevQuestion() {
+    if (currentQuestion === 0) return;
+    currentQuestion--;
+    loadQuestion();
+    // 恢复之前的答案
+    const prevAns = answers[currentQuestion];
+    if (prevAns) {
+        document.querySelector(`input[name="answer"][value="${prevAns.val}"]`).checked = true;
+    }
+}
+
+function calculateResult() {
+    let dims = {};
+    answers.forEach(ans => {
+        if (!dims[ans.dim]) dims[ans.dim] = {a:0, b:0};
+        dims[ans.dim][ans.val]++;
+    });
+    
+    let code = '';
+    if (currentTestType === 'human') {
+        code += dims.IE.a >= dims.IE.b ? 'I' : 'E';
+        code += dims.TF.a >= dims.TF.b ? 'T' : 'F';
+        code += dims.PS.a >= dims.PS.b ? 'P' : 'S';
+        const res = humanResults[code];
+        showResult(code, res);
+    } else {
+        code += dims.CD.a >= dims.CD.b ? 'C' : 'D';
+        code += dims.PA.a >= dims.PA.b ? 'P' : 'A';
+        code += dims.RF.a >= dims.RF.b ? 'R' : 'F';
+        const res = agentResults[code];
+        showResult(code, res);
+    }
+}
+
+function showResult(code, res) {
+    closeTest();
+    document.getElementById('resultContent').innerHTML = `
+        <div class="text-6xl mb-4">${res.emoji}</div>
+        <div class="text-5xl font-bold bg-gradient-to-r from-primary to-secondary text-gradient mb-2">${code}</div>
+        <div class="text-2xl font-semibold mb-4">${res.name}</div>
+        <p class="text-gray-300 text-lg">${res.desc}</p>
+    `;
+    document.getElementById('resultModal').classList.remove('hidden');
+    window.currentResult = `我的${currentTestType === 'human' ? '8型人格' : 'Agent ABTI'}是【${code} ${res.name}】${res.emoji} ${res.desc} https://xianglifei.github.io/abti`;
+}
+
+function copyResult() {
+    navigator.clipboard.writeText(window.currentResult).then(() => {
+        alert('结果已复制到剪贴板，快去分享吧~');
+    });
+}
+
+function copySkillUrl() {
+    const url = document.getElementById('skillUrl').value;
+    navigator.clipboard.writeText(url).then(() => {
+        alert('Skill链接已复制到剪贴板，快去发给你的Agent吧~');
+    });
+}
+</script>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="py-12 px-4 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary text-gradient mb-4">ABTI</div>
+            <p class="text-gray-400 mb-6">ABTI = Agent Behavior Type Indicator · Agent时代的全新人格分型体系</p>
+            <p class="text-gray-500 text-sm">© 2026 ABTI 项目组 · 用性格定义每一个AI</p>
+        </div>
+    </footer>
+
+    <!-- 滚动动画 -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

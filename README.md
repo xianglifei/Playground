@@ -14,6 +14,9 @@ Playground/
 │   ├── quiz-studio/                   # Quiz studio landing page
 │   │   ├── README.md
 │   │   └── ...                        # Source files
+│   ├── abti/                          # Agent Behavior Type Indicator
+│   │   ├── README.md
+│   │   └── ...                        # Source files
 │   └── ...
 └── .gitignore
 ```
@@ -57,3 +60,4 @@ Playground/
 |---------|-------------|-------|
 | [feixing-pixel-effect](./projects/feixing-pixel-effect/) | Pixel scatter & follow effect for "feixing" text | Canvas, Vanilla JS |
 | [quiz-studio](./projects/quiz-studio/) | Card-style quiz studio landing page with scroll animations | HTML, CSS, Vanilla JS |
+| [abti](./projects/abti/) | Agent Behavior Type Indicator — 极简人格分型体系 | Tailwind CSS, Vanilla JS |
